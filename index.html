@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rahul Malviya - Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0D0D0D;--off-black:#141414;--card:#1A1A1A;--card2:#222;
+  --lime:#C8F135;--lime-dim:rgba(200,241,53,0.08);--lime-glow:rgba(200,241,53,0.18);
+  --white:#FFFFFF;--white2:#A0A0A0;--white3:#555;
+  --border:rgba(255,255,255,0.08);--border-lime:rgba(200,241,53,0.22);
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--lime);border-radius:99px;}
+
+/* CURSOR */
+#cursor{position:fixed;width:10px;height:10px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--lime);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.5;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .3s;}
+nav.solid{background:rgba(13,13,13,0.92);backdrop-filter:blur(20px);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--white);letter-spacing:-.02em;}
+.nav-logo em{color:var(--lime);font-style:normal;}
+.nav-right{display:flex;align-items:center;gap:2.5rem;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:13px;color:var(--white2);text-decoration:none;letter-spacing:.04em;transition:color .2s;}
+.nav-links a:hover{color:var(--lime);}
+.nav-cta{font-size:13px;font-weight:500;background:var(--lime);color:var(--black);padding:9px 20px;border-radius:100px;text-decoration:none;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:6px;}
+.nav-cta:hover{opacity:.85;transform:translateY(-1px);}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse-dot 2s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(1.3);}}
+
+/* HERO */
+.hero{min-height:100vh;padding:10rem 3rem 5rem;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:end;}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Syne',sans-serif;font-size:clamp(100px,16vw,260px);font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.035);white-space:nowrap;pointer-events:none;letter-spacing:-.04em;user-select:none;z-index:0;}
+.hero-left{position:relative;z-index:1;}
+.hero-tag{font-size:12px;font-weight:500;color:var(--lime);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;animation:fadeUp .7s ease both;}
+.hero-tag::before{content:"";width:28px;height:1px;background:var(--lime);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,100px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-bottom:2rem;animation:fadeUp .7s .1s ease both;}
+.hero h1 .outline{-webkit-text-stroke:1.5px var(--white);color:transparent;display:block;}
+.hero h1 .lime{color:var(--lime);}
+.hero-desc{font-size:15px;color:var(--white2);line-height:1.8;max-width:440px;font-weight:300;margin-bottom:2rem;animation:fadeUp .7s .15s ease both;}
+.hero-bottom-row{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;animation:fadeUp .7s .2s ease both;}
+.hero-stat .num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);letter-spacing:-.03em;line-height:1;}
+.hero-stat .num em{color:var(--lime);font-style:normal;}
+.hero-stat .lbl{font-size:11px;color:var(--white3);margin-top:2px;letter-spacing:.04em;}
+.hero-divider{width:1px;height:40px;background:var(--border);}
+
+/* TERMINAL */
+.hero-right{position:relative;z-index:1;animation:fadeUp .7s .3s ease both;}
+.terminal{background:#0F1117;border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;}
+.terminal-bar{background:#1C1C1E;padding:.6rem 1rem;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.t-dot{width:10px;height:10px;border-radius:50%;}
+.t-dot.r{background:#FF5F57;}.t-dot.y{background:#FFBD2E;}.t-dot.g{background:#28C840;}
+.t-title{font-family:var(--mono);font-size:11px;color:var(--white3);margin-left:auto;margin-right:auto;letter-spacing:.04em;}
+.terminal-body{padding:1.25rem 1.25rem 1.5rem;font-family:var(--mono);font-size:12px;line-height:1.8;}
+.t-line{display:flex;gap:8px;margin-bottom:2px;}
+.t-prompt{color:#555;}
+.t-cmd{color:var(--lime);}
+.t-out{color:#A0A0A0;padding-left:16px;}
+.t-comment{color:#444;padding-left:16px;}
+.t-string{color:#C8F135;}
+.t-keyword{color:#82aaff;}
+.t-fn{color:#c792ea;}
+.t-num{color:#f78c6c;}
+.cursor-blink{display:inline-block;width:7px;height:13px;background:var(--lime);vertical-align:middle;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* CLOCK STRIP */
+.clock-strip{background:var(--lime);color:var(--black);padding:.5rem 3rem;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;}
+.clock-right{display:flex;align-items:center;gap:1.5rem;}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;overflow:hidden;background:var(--off-black);}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;}
+.marquee-item{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--white3);letter-spacing:.06em;text-transform:uppercase;padding:0 2rem;display:flex;align-items:center;gap:2rem;}
+.marquee-item em{color:var(--lime);font-style:normal;font-size:18px;line-height:0;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ABOUT */
+.about-strip{padding:5rem 3rem;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-left .big-label{font-family:'Syne',sans-serif;font-size:clamp(60px,8vw,110px);font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.08);letter-spacing:-.04em;line-height:1;user-select:none;}
+.about-left .years-big{font-family:'Syne',sans-serif;font-size:clamp(80px,11vw,140px);font-weight:800;color:var(--lime);letter-spacing:-.04em;line-height:1;display:block;}
+.about-right .section-mini-label{font-family:var(--mono);font-size:11px;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;}
+.about-right p{font-size:15px;color:var(--white2);line-height:1.85;font-weight:300;margin-bottom:1.25rem;}
+.learning-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
+.learning-tag{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--lime);background:var(--lime-dim);border:1px solid var(--border-lime);padding:5px 12px;border-radius:4px;letter-spacing:.04em;}
+.learning-tag::before{content:"↗ ";}
+
+/* WHAT I DO */
+.what-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.what-inner{max-width:1100px;margin:0 auto;padding:5rem 3rem;}
+.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem;}
+.what-card{background:var(--black);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .25s;}
+.what-card:hover{background:var(--off-black);}
+.what-card-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(200,241,53,0.08);letter-spacing:-.04em;position:absolute;top:1.5rem;right:1.5rem;line-height:1;}
+.what-card-icon{width:44px;height:44px;border-radius:10px;background:var(--lime-dim);border:1px solid var(--border-lime);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;}
+.what-card-icon svg{color:var(--lime);}
+.what-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:.75rem;}
+.what-card p{font-size:13px;color:var(--white2);line-height:1.75;}
+.what-card-line{width:32px;height:2px;background:var(--lime);margin-bottom:1.25rem;transition:width .3s;}
+.what-card:hover .what-card-line{width:64px;}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:0 3rem;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.section{padding:6rem 0;}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3.5rem;border-bottom:1px solid var(--border);padding-bottom:1.5rem;}
+.section-num{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--lime);letter-spacing:.1em;}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4.5vw,52px);font-weight:800;letter-spacing:-.04em;color:var(--white);}
+.section-title em{color:var(--lime);font-style:normal;}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.skill-group{background:var(--black);padding:2rem;}
+.skill-group-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.25rem;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{font-size:13px;font-weight:400;color:var(--white2);background:var(--card);border:1px solid var(--border);padding:7px 15px;border-radius:100px;transition:all .2s;cursor:default;letter-spacing:.01em;}
+.pill:hover{background:var(--lime-dim);border-color:var(--border-lime);color:var(--lime);}
+
+/* PROFICIENCY BARS */
+.prof-section{margin-top:3rem;}
+.prof-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 4rem;}
+.prof-item{margin-bottom:.75rem;}
+.prof-label{display:flex;justify-content:space-between;font-size:12px;color:var(--white2);margin-bottom:6px;font-family:var(--mono);}
+.prof-label span:last-child{color:var(--lime);}
+.prof-bar-bg{background:var(--card);border-radius:2px;height:3px;overflow:hidden;}
+.prof-bar{height:3px;background:var(--lime);border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+
+/* PROJECTS */
+.projects-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.project-row{background:var(--black);padding:2.5rem 2rem;display:grid;grid-template-columns:80px 1fr auto;gap:2rem;align-items:start;text-decoration:none;color:inherit;transition:background .25s;position:relative;overflow:hidden;}
+.project-row::after{content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--lime);transition:width .4s ease;}
+.project-row:hover{background:var(--off-black);}
+.project-row:hover::after{width:100%;}
+.project-num-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--white3);letter-spacing:-.04em;line-height:1;transition:color .25s;}
+.project-row:hover .project-num-big{color:var(--lime);}
+.project-info h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;transition:color .25s;}
+.project-row:hover .project-info h3{color:var(--lime);}
+.project-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.proj-badge{font-family:var(--mono);font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.04em;}
+.proj-badge.open{background:rgba(34,197,94,0.1);color:#22c55e;border:1px solid rgba(34,197,94,0.2);}
+.proj-badge.ai{background:var(--lime-dim);color:var(--lime);border:1px solid var(--border-lime);}
+.project-info p{font-size:13px;color:var(--white2);line-height:1.7;max-width:560px;}
+.project-impact{font-size:12px;color:var(--white3);margin-top:8px;font-style:italic;border-left:2px solid var(--lime);padding-left:10px;line-height:1.5;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.ptag{font-size:11px;font-weight:500;letter-spacing:.04em;padding:3px 10px;border-radius:4px;background:var(--card);color:var(--white3);border:1px solid var(--border);font-family:var(--mono);}
+.ptag-ai{background:rgba(200,241,53,0.07);color:var(--lime);border-color:var(--border-lime);}
+.project-arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--white3);margin-top:4px;transition:all .25s;flex-shrink:0;}
+.project-row:hover .project-arrow{background:var(--lime);border-color:var(--lime);color:var(--black);transform:rotate(45deg);}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.exp-row{background:var(--black);padding:2.5rem 2rem;display:grid;grid-template-columns:200px 1fr;gap:3rem;transition:background .2s;}
+.exp-row:hover{background:var(--off-black);}
+.exp-company{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.exp-client{display:inline-block;font-size:11px;font-weight:500;color:var(--lime);background:var(--lime-dim);border:1px solid var(--border-lime);padding:2px 10px;border-radius:4px;margin:5px 0;letter-spacing:.03em;}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--white3);margin-top:4px;}
+.exp-stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.exp-tech{font-family:var(--mono);font-size:10px;color:var(--white3);background:var(--card2);border:1px solid var(--border);padding:2px 8px;border-radius:3px;}
+.exp-right h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--white);margin-bottom:1rem;}
+.exp-right ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.exp-right ul li{font-size:13px;color:var(--white2);line-height:1.7;padding-left:18px;position:relative;}
+.exp-right ul li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--lime);}
+
+/* EDU + CERTS */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.block-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--lime);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.edu-item{padding:1.5rem 0;border-bottom:1px solid var(--border);}
+.edu-item:last-child{border-bottom:none;}
+.edu-degree{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);}
+.edu-school{font-size:13px;color:var(--white2);margin-top:3px;}
+.edu-year{font-family:var(--mono);font-size:11px;color:var(--white3);margin-top:3px;}
+.cert-item{display:flex;align-items:center;gap:12px;padding:.9rem 0;border-bottom:1px solid var(--border);}
+.cert-item:last-child{border-bottom:none;}
+.cert-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0;}
+.cert-name{font-size:13px;color:var(--white2);}
+
+/* PHILOSOPHY */
+.philosophy{border-top:1px solid var(--border);padding:5rem 3rem;max-width:1100px;margin:0 auto;text-align:center;}
+.philosophy blockquote{font-family:'Syne',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.4;max-width:760px;margin:0 auto 1.5rem;position:relative;}
+.philosophy blockquote::before{content:"\201C";font-size:80px;color:var(--lime);line-height:0;vertical-align:-.4em;margin-right:.1em;font-family:Georgia,serif;}
+.philosophy cite{font-size:13px;color:var(--white3);letter-spacing:.04em;}
+
+/* CONTACT */
+.contact-big{padding:6rem 3rem;text-align:center;border-top:1px solid var(--border);background:var(--off-black);position:relative;overflow:hidden;}
+.contact-big::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,241,53,0.06) 0%,transparent 65%);pointer-events:none;}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#22c55e;font-size:12px;font-weight:500;padding:6px 16px;border-radius:100px;margin-bottom:1.75rem;letter-spacing:.04em;}
+.avail-badge .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s infinite;}
+.contact-label{font-size:12px;font-weight:500;color:var(--lime);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;gap:10px;}
+.contact-label::before,.contact-label::after{content:"";width:24px;height:1px;background:var(--lime);}
+.contact-big h2{font-family:'Syne',sans-serif;font-size:clamp(40px,7vw,90px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-bottom:.5rem;color:var(--white);}
+.contact-big h2 em{color:var(--lime);font-style:normal;}
+.contact-response{font-family:var(--mono);font-size:12px;color:var(--white3);margin-bottom:2rem;letter-spacing:.04em;}
+.contact-email{display:inline-flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:18px;font-weight:600;color:var(--white);text-decoration:none;border:1px solid var(--border);border-radius:100px;padding:16px 32px;margin-bottom:2.5rem;transition:all .25s;letter-spacing:-.01em;}
+.contact-email:hover{background:var(--lime);color:var(--black);border-color:var(--lime);}
+.contact-socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.soc-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--white2);border:1px solid var(--border);border-radius:100px;padding:11px 22px;text-decoration:none;transition:all .2s;letter-spacing:.02em;}
+.soc-btn:hover{border-color:var(--lime);color:var(--lime);}
+
+footer{padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);}
+.footer-logo{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--white3);letter-spacing:-.02em;}
+.footer-logo em{color:var(--lime);font-style:normal;}
+footer span{font-family:var(--mono);font-size:11px;color:var(--white3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:8rem 1.5rem 4rem;}
+  .hero-right{display:none;}
+  .about-strip{grid-template-columns:1fr;gap:2rem;padding:4rem 1.5rem;}
+  .what-grid{grid-template-columns:1fr;}
+  .main{padding:0 1.5rem;}
+  .two-col{grid-template-columns:1fr;}
+  .skills-layout{grid-template-columns:1fr;}
+  .project-row{grid-template-columns:50px 1fr;gap:1rem;}
+  .project-arrow{display:none;}
+  .exp-row{grid-template-columns:1fr;gap:1rem;}
+  .nav-links{display:none;}
+  nav{padding:1.25rem 1.5rem;}
+  .philosophy{padding:4rem 1.5rem;}
+  .contact-big{padding:4rem 1.5rem;}
+  footer{padding:1.25rem 1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
+  .clock-strip{padding:.5rem 1.5rem;}
+  .prof-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Rahul<em>.</em></div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:malviyarahul1908@gmail.com" class="nav-cta">
+      <span class="avail-dot"></span> Say Hello
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text">DATA</div>
+  <div class="hero-left">
+    <div class="hero-tag">Mumbai, India &nbsp;&bull;&nbsp; Data Engineer</div>
+    <h1>
+      <span class="outline">Rahul</span>
+      <span>Malviya<span class="lime">.</span></span>
+      <span class="outline">Data Eng.</span>
+    </h1>
+    <p class="hero-desc">3.5 years building reliable pipelines and cloud infrastructure on GCP. Hands-on with GenAI systems using LangChain and OpenAI. Making data work smarter, not just faster.</p>
+    <div class="hero-bottom-row">
+      <div class="hero-stat"><div class="num">3.5<em>+</em></div><div class="lbl">Years exp</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">11<em>K</em></div><div class="lbl">Notebooks migrated</div></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">Side projects</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+        <div class="t-title">pipeline.py</div>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">python pipeline.py</span></div>
+        <div class="t-line"><span class="t-comment"># GCP Medallion Pipeline</span></div>
+        <div class="t-line" style="height:8px"></div>
+        <div class="t-line"><span class="t-keyword" style="padding-left:0">from</span><span style="color:#cdd;padding-left:4px"> pyspark.sql </span><span class="t-keyword">import</span><span style="color:#cdd;padding-left:4px"> SparkSession</span></div>
+        <div class="t-line"><span class="t-keyword" style="padding-left:0">from</span><span style="color:#cdd;padding-left:4px"> langchain </span><span class="t-keyword">import</span><span style="color:#cdd;padding-left:4px"> OpenAI</span></div>
+        <div class="t-line" style="height:8px"></div>
+        <div class="t-line"><span class="t-fn" style="padding-left:0">def</span><span class="t-cmd" style="padding-left:4px"> run_bronze_to_silver</span><span style="color:#cdd">(spark):</span></div>
+        <div class="t-line"><span class="t-out">  df = spark.read.parquet(</span></div>
+        <div class="t-line"><span class="t-string">    "gs://medallion/bronze/*"</span></div>
+        <div class="t-line"><span class="t-out">  )</span></div>
+        <div class="t-line"><span class="t-out">  df = df.dropDuplicates()</span></div>
+        <div class="t-line"><span class="t-out">    .filter(df.qty &gt; </span><span class="t-num">0</span><span class="t-out">)</span></div>
+        <div class="t-line"><span class="t-out">  df.write.parquet(</span></div>
+        <div class="t-line"><span class="t-string">    "gs://medallion/silver"</span></div>
+        <div class="t-line"><span class="t-out">  )</span></div>
+        <div class="t-line" style="height:8px"></div>
+        <div class="t-line"><span class="t-out" style="color:#22c55e">✓ Bronze → Silver complete</span></div>
+        <div class="t-line"><span class="t-out" style="color:#22c55e">✓ Silver → Gold complete</span></div>
+        <div class="t-line"><span class="t-out" style="color:#22c55e">✓ BigQuery load: 1.2M rows</span></div>
+        <div class="t-line"><span class="t-prompt">$</span><span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOCK STRIP -->
+<div class="clock-strip">
+  <span>Mumbai, India &nbsp;|&nbsp; <span id="clock">--:--:-- --</span></span>
+  <div class="clock-right">
+    <span>malviyarahul1908@gmail.com</span>
+    <span>&nbsp;|&nbsp; github.com/malviya1908</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Python <em>&bull;</em></div>
+    <div class="marquee-item">PySpark <em>&bull;</em></div>
+    <div class="marquee-item">BigQuery <em>&bull;</em></div>
+    <div class="marquee-item">GCP <em>&bull;</em></div>
+    <div class="marquee-item">Apache Airflow <em>&bull;</em></div>
+    <div class="marquee-item">LangChain <em>&bull;</em></div>
+    <div class="marquee-item">Gemini <em>&bull;</em></div>
+    <div class="marquee-item">OpenAI GPT <em>&bull;</em></div>
+    <div class="marquee-item">Cloud Dataproc <em>&bull;</em></div>
+    <div class="marquee-item">SAP HANA <em>&bull;</em></div>
+    <div class="marquee-item">SQL <em>&bull;</em></div>
+    <div class="marquee-item">FastAPI <em>&bull;</em></div>
+    <div class="marquee-item">Python <em>&bull;</em></div>
+    <div class="marquee-item">PySpark <em>&bull;</em></div>
+    <div class="marquee-item">BigQuery <em>&bull;</em></div>
+    <div class="marquee-item">GCP <em>&bull;</em></div>
+    <div class="marquee-item">Apache Airflow <em>&bull;</em></div>
+    <div class="marquee-item">LangChain <em>&bull;</em></div>
+    <div class="marquee-item">Gemini <em>&bull;</em></div>
+    <div class="marquee-item">OpenAI GPT <em>&bull;</em></div>
+    <div class="marquee-item">Cloud Dataproc <em>&bull;</em></div>
+    <div class="marquee-item">SAP HANA <em>&bull;</em></div>
+    <div class="marquee-item">SQL <em>&bull;</em></div>
+    <div class="marquee-item">FastAPI <em>&bull;</em></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="reveal about-strip" id="about">
+  <div class="about-left">
+    <div class="big-label">Years</div>
+    <span class="years-big">3.5</span>
+  </div>
+  <div class="about-right">
+    <div class="section-mini-label">// About me</div>
+    <p>I am a Data Engineer based in Mumbai with 3.5 years of experience turning messy, raw data into reliable pipelines and cloud-native infrastructure. My day job involves building large-scale ETL systems on GCP for enterprise clients like PayPal.</p>
+    <p>Outside of work I am actively learning GenAI technologies and building AI-powered tools that combine data engineering with LLMs. I care about making systems that are fast, trustworthy, and actually useful.</p>
+    <div class="section-mini-label" style="margin-top:1.5rem;">Currently learning</div>
+    <div class="learning-row">
+      <span class="learning-tag">n8n</span>
+      <span class="learning-tag">FastAPI</span>
+      <span class="learning-tag">GCP Cloud</span>
+      <span class="learning-tag">LangChain Agents</span>
+      <span class="learning-tag">RAG Pipelines</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<div class="reveal what-strip">
+  <div class="what-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">What I <em>Do</em></h2>
+    </div>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="what-card-num">01</div>
+        <div class="what-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+        </div>
+        <div class="what-card-line"></div>
+        <h3>Data Engineering</h3>
+        <p>Building scalable ETL/ELT pipelines, migrating workloads to GCP, and maintaining data infrastructure that handles millions of rows daily without breaking a sweat.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">02</div>
+        <div class="what-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.66z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.66z"/></svg>
+        </div>
+        <div class="what-card-line"></div>
+        <h3>GenAI Integration</h3>
+        <p>Connecting LLMs to real data systems using LangChain, building RAG pipelines, AI agents, and tools that turn natural language into actual database queries and insights.</p>
+      </div>
+      <div class="what-card">
+        <div class="what-card-num">03</div>
+        <div class="what-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="what-card-line"></div>
+        <h3>Automation</h3>
+        <p>Designing workflows and automations that remove manual work from data teams, from Airflow DAGs and scheduled pipelines to intelligent error-reporting bots that act on their own.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SKILLS -->
+  <div class="reveal section" id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills &amp; <em>Stack</em></h2>
+    </div>
+    <div class="skills-layout">
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="pills"><div class="pill">Python</div><div class="pill">SQL</div><div class="pill">PySpark</div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI &amp; GenAI</div>
+        <div class="pills"><div class="pill">LangChain</div><div class="pill">OpenAI GPT</div><div class="pill">Google Gemini</div><div class="pill">LLM Integration</div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">GCP &amp; Infrastructure</div>
+        <div class="pills"><div class="pill">BigQuery</div><div class="pill">Cloud Dataproc</div><div class="pill">Cloud Storage</div><div class="pill">Apache Airflow</div><div class="pill">Cloud Run</div><div class="pill">Pub/Sub</div></div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Databases</div>
+        <div class="pills"><div class="pill">SAP HANA</div><div class="pill">Oracle DB</div><div class="pill">MySQL</div><div class="pill">Cloud SQL</div></div>
+      </div>
+    </div>
+    <div class="prof-section">
+      <div class="prof-title">Proficiency</div>
+      <div class="prof-grid">
+        <div class="prof-item"><div class="prof-label"><span>Python</span><span>95%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="95"></div></div></div>
+        <div class="prof-item"><div class="prof-label"><span>SQL</span><span>90%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="90"></div></div></div>
+        <div class="prof-item"><div class="prof-label"><span>PySpark</span><span>85%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="85"></div></div></div>
+        <div class="prof-item"><div class="prof-label"><span>GCP</span><span>80%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="80"></div></div></div>
+        <div class="prof-item"><div class="prof-label"><span>LangChain</span><span>70%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="70"></div></div></div>
+        <div class="prof-item"><div class="prof-label"><span>Airflow</span><span>75%</span></div><div class="prof-bar-bg"><div class="prof-bar" data-w="75"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROJECTS -->
+<div class="reveal section" id="projects" style="padding:6rem 0;">
+  <div class="main">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Personal <em>Projects</em></h2>
+    </div>
+  </div>
+  <div class="projects-list">
+    <a class="project-row" href="https://github.com/malviya1908/gcp-medallion-pipeline" target="_blank" rel="noopener">
+      <div class="project-num-big">01</div>
+      <div class="project-info">
+        <div class="project-meta"><span class="proj-badge open">Open Source</span></div>
+        <h3>GCP Medallion Pipeline</h3>
+        <p>A production-style batch pipeline moving retail sales data through Bronze, Silver, and Gold layers every day. Auto-creates Dataproc clusters, runs PySpark jobs, loads results into BigQuery and tears down the cluster whether the run succeeds or fails.</p>
+        <div class="project-impact">Processes daily sales data across 3 transformation layers with automated cluster lifecycle management to keep costs minimal.</div>
+        <div class="project-tags"><span class="ptag">PySpark</span><span class="ptag">Airflow</span><span class="ptag">BigQuery</span><span class="ptag">Dataproc</span><span class="ptag">GCS</span></div>
+      </div>
+      <div class="project-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </a>
+    <a class="project-row" href="https://github.com/malviya1908/ai-data-quality-agent" target="_blank" rel="noopener">
+      <div class="project-num-big">02</div>
+      <div class="project-info">
+        <div class="project-meta"><span class="proj-badge open">Open Source</span><span class="proj-badge ai">GenAI</span></div>
+        <h3>AI Data Quality Agent</h3>
+        <p>An agent that checks BigQuery tables after every pipeline run and does more than flag numbers. Gemini reasons about why an anomaly happened, then emails a structured report with root cause analysis, fully hands-free.</p>
+        <div class="project-impact">Goes beyond threshold alerts - the LLM actually reasons about root cause, reducing time spent debugging bad pipeline runs.</div>
+        <div class="project-tags"><span class="ptag ptag-ai">LangChain</span><span class="ptag ptag-ai">Gemini</span><span class="ptag">BigQuery</span><span class="ptag">Python</span></div>
+      </div>
+      <div class="project-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </a>
+    <a class="project-row" href="https://github.com/malviya1908/nl2sql-ipl-chatbot" target="_blank" rel="noopener">
+      <div class="project-num-big">03</div>
+      <div class="project-info">
+        <div class="project-meta"><span class="proj-badge open">Open Source</span><span class="proj-badge ai">GenAI</span></div>
+        <h3>NL2SQL IPL Chatbot</h3>
+        <p>Ask anything about IPL cricket data in plain English and get real answers, no SQL knowledge needed. LangChain pulls the BigQuery schema at runtime, Gemini writes the query, and results appear instantly in a Streamlit UI with conversation memory.</p>
+        <div class="project-impact">Queried 260K+ ball-by-ball delivery records from a natural language interface with 3-turn conversation memory.</div>
+        <div class="project-tags"><span class="ptag ptag-ai">LangChain</span><span class="ptag ptag-ai">Gemini</span><span class="ptag">BigQuery</span><span class="ptag">Streamlit</span></div>
+      </div>
+      <div class="project-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </a>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- EXPERIENCE -->
+  <div class="reveal section" id="experience">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Work <em>Experience</em></h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-row">
+        <div class="exp-left">
+          <div class="exp-company">TeamLease Digital</div>
+          <div class="exp-client">PayPal</div>
+          <div class="exp-period">Feb 2025 &ndash; Present</div>
+          <div class="exp-stack"><span class="exp-tech">PySpark</span><span class="exp-tech">GCP</span><span class="exp-tech">Airflow</span><span class="exp-tech">LangChain</span><span class="exp-tech">SAP HANA</span><span class="exp-tech">BigQuery</span></div>
+        </div>
+        <div class="exp-right">
+          <h3>Big Data Engineer</h3>
+          <ul>
+            <li>Led the full migration of around 11,000 Jupyter Notebooks from on-prem servers to GCP, covering user analysis, cloud project setup, and Airflow scheduling from scratch.</li>
+            <li>Built an LLM-powered error reporting tool using LangChain and OpenAI GPT that picks up Airflow failures and sends actionable fix suggestions to the right people.</li>
+            <li>Developed PySpark ETL workflows on Cloud Dataproc, pulling data from SAP HANA into BigQuery for downstream analytics.</li>
+            <li>Designed data flows between SAP HANA, GCS, and BigQuery to cut delivery latency and make pipelines more dependable.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-left">
+          <div class="exp-company">Depth Consulting</div>
+          <div class="exp-client">Bridge Candy Hospital</div>
+          <div class="exp-period">Oct 2022 &ndash; Nov 2024</div>
+          <div class="exp-stack"><span class="exp-tech">PySpark</span><span class="exp-tech">GCP</span><span class="exp-tech">BigQuery</span><span class="exp-tech">GCS</span><span class="exp-tech">SQL</span></div>
+        </div>
+        <div class="exp-right">
+          <h3>Junior Consultant (Data Engineer)</h3>
+          <ul>
+            <li>Built GCP ETL pipelines with PySpark on Dataproc for ingestion, transformation, and aggregation of large healthcare datasets.</li>
+            <li>Organised GCS buckets across raw, staging, and processed zones, and queried data in BigQuery with a focus on performance and cost.</li>
+            <li>Added data validation and schema checks at each stage to keep quality consistent before data reached reporting teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDU + CERTS -->
+  <div class="reveal section" id="education">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Education &amp; <em>Certs</em></h2>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="block-title">Education</div>
+        <div class="edu-item"><div class="edu-degree">Bachelor of Engineering (Civil)</div><div class="edu-school">St. John College of Engineering, Palghar</div><div class="edu-year">2016 &ndash; 2019</div></div>
+        <div class="edu-item"><div class="edu-degree">Diploma in Civil Engineering</div><div class="edu-school">Thakur Polytechnic, Mumbai</div><div class="edu-year">2013 &ndash; 2016</div></div>
+      </div>
+      <div>
+        <div class="block-title">Certifications</div>
+        <div class="cert-item"><div class="cert-dot"></div><div class="cert-name">Oracle Cloud Certified Foundations Associate</div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div class="cert-name">Oracle Cloud Certified Associate</div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div class="cert-name">Big Data Analytics &middot; Zeyobron Analytics</div></div>
+        <div class="cert-item"><div class="cert-dot"></div><div class="cert-name">GCP Big Data Analytics &middot; Grow Data Skills</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PHILOSOPHY -->
+<div class="reveal philosophy">
+  <blockquote>Good data engineering is invisible. When pipelines just work, nobody notices and that's exactly the point.</blockquote>
+  <cite>— Rahul Malviya, Data Engineer</cite>
+</div>
+
+<!-- CONTACT -->
+<div class="reveal contact-big" id="contact">
+  <div class="avail-badge"><span class="dot"></span> Open to work &nbsp;&bull;&nbsp; Usually replies within 24 hrs</div>
+  <div class="contact-label">Get in touch</div>
+  <h2>Let's talk<em>.</em></h2>
+  <div class="contact-response">Based in Mumbai, India &nbsp;&bull;&nbsp; +91 9833833978</div>
+  <a href="mailto:malviyarahul1908@gmail.com" class="contact-email">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    malviyarahul1908@gmail.com
+  </a>
+  <div class="contact-socials">
+    <a href="https://github.com/malviya1908" target="_blank" rel="noopener" class="soc-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/rahul-malviya-4b2b3b222" target="_blank" rel="noopener" class="soc-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="tel:+919833833978" class="soc-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +91 9833833978
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Rahul<em>.</em></div>
+  <span>mumbai, india &nbsp;&bull;&nbsp; &copy; 2025</span>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.pill,.project-row,.exp-row,.what-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.8';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='.5';});
+});
+
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',window.scrollY>60));
+
+// Clock
+function updateClock(){
+  const now=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  document.getElementById('clock').textContent=now;
+}
+updateClock();setInterval(updateClock,1000);
+
+// Scroll reveal + proficiency bars
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>{
+        e.target.classList.add('visible');
+        // animate bars if inside this section
+        e.target.querySelectorAll('.prof-bar').forEach(bar=>{
+          bar.style.width=bar.dataset.w+'%';
+        });
+      },i*70);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
